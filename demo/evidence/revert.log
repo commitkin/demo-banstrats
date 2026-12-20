@@ -1,0 +1,32 @@
+Separate local control for the Banbot Cobra migration
+Go 1.26.11, Linux arm64, Docker network disabled for build and test
+Image index golang:1.26.11-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
+Consumer commitkin/demo-banstrats 0b32fb0c24d324f7456f3ccc719e2d1dbd316dec
+Producer commitkin/demo-banbot da520c373241d4f7960968126bc1639e43ce3216
+Reversed all 13 changed files and compared with bed8e63c887414971e9e0d6df0066741495bc52e.
+The re-created module ZIP matched the parent ZIP byte for byte.
+The consumer and fixed module graph stayed the same.
+This is a full revert. The October Banstrats migration needs a newer API.
+
+Commitkin Go suite adapter from commitkin/commitkin 1d9e831824a063a7f012a4c3749537cab27e4ca4
+Test selection: go test -run ^TestMainBlankImportRegistersFundingRateSource$ .
+The adapter adds -mod=readonly -json -count=1. Verification matches extracted files to the ZIP.
+After the test, go list resolved the entry package, go list -m all counted the graph
+(including the main module and Banbot), and go build ./... ran with that same replacement.
+
+go version go1.26.11 linux/arm64
+098e9f7401f1b0e38980be4c259d7e0427010fcaf17ab8251d49a43142bba1a0  go.mod
+0cb6e519fd02f743c60a957e65fb132ed6dd816574db1e647c488951f0536a78  go.sum
+b92834aad956619e360e8981c9db534cd5b01184192b16d9c099e5ed59f63b2b  /inputs/change.zip
+COMMITKIN_PACKAGE {"artifact":"b92834aad956619e360e8981c9db534cd5b01184192b16d9c099e5ed59f63b2b","dependencies":"5749330f683f34d22d8aa5c9803e638d980ca7b833f35ba22b25ed514eadf0a7","installed":"b92834aad956619e360e8981c9db534cd5b01184192b16d9c099e5ed59f63b2b","selected_version":"v0.4.0"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":1,"Failures":null}
+suite exit 0
+github.com/banbox/banbot/entry /tmp/commitkin-go-target/entry
+256
+go build ./... exit 0
+
+Additional local reference build on the original, unmodified abca0cc626ca713001f90f3c7cf421446d683e12
+No replacement and no reconstructed module files for this reference.
+github.com/banbox/banbot v0.4.0
+go build ./... passed

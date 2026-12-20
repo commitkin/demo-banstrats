@@ -1,0 +1,86 @@
+Banbot Cobra migration and Banstrats chart registration
+Independent historical replay of https://github.com/banbox/banbot/issues/171
+
+Production Commitkin App (2043789) on https://github.com/commitkin/demo-banbot/pull/1
+Check https://github.com/commitkin/demo-banbot/pull/1/checks?check_run_id=156419636678
+Comparison 01a295ab-a4a1-7482-9cf6-12f10d7e4f17
+Execution 01a295ab-e4e6-7e28-8db9-3c43172ad4d9
+Consumer workflow https://github.com/commitkin/demo-banstrats/actions/runs/50691538107
+Command verification https://github.com/commitkin/demo-banstrats/actions/runs/50691162407
+Consumer and workflow revision 0b32fb0c24d324f7456f3ccc719e2d1dbd316dec
+Consumer source banbox/banstrats abca0cc626ca713001f90f3c7cf421446d683e12
+Demo base bed8e63c887414971e9e0d6df0066741495bc52e from banbox/banbot dfdfc9c04e824eac221a105082b6a99e5a1a195e
+Demo head da520c373241d4f7960968126bc1639e43ce3216 from banbox/banbot 10d746ee20b09b14a5f772857dde07bf152a7f8b
+Proposed merge 021dcffedd4bffeeb4235876e87e1f483c074bf2
+Head and merge tree 8d7e5e385383da3263000fb4583fa75bd6ae9750
+
+Go 1.26.11 on Linux amd64, Commitkin 0.0.1
+Runner SHA-256 84f5460931bded99e3dc0a071d6a5e55dd4cf6a091447b1940383fe4dd9e81fd
+go test -run ^TestMainBlankImportRegistersFundingRateSource$ .
+The root package imports adv. No market data or application execution.
+The runner replaces the v0.4.0 requirement with each verified extracted Banbot ZIP.
+Consumer pins banexg v0.2.57, cobra v1.10.2, pflag v1.0.9, mousetrap v1.1.0.
+Added 142 go.sum lines. The 254 other modules stayed fixed across both replacements.
+All Go files are unchanged from the corresponding upstream revisions.
+Embedded Banbot YAML sample credential fields cleared equally on both sides.
+
+Production workflow excerpts in order, base then proposed merge (one attempt each, no retries)
+The workflow completed successfully and reported a regression to the App.
+downstream	Run downstream tests	2026-12-20T22:57:04.7229572Z docker.io/library/golang:1.26.11-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
+downstream	Run downstream tests	2026-12-20T22:58:33.0922908Z COMMITKIN_PACKAGE {"artifact":"b92834aad956619e360e8981c9db534cd5b01184192b16d9c099e5ed59f63b2b","dependencies":"5749330f683f34d22d8aa5c9803e638d980ca7b833f35ba22b25ed514eadf0a7","installed":"b92834aad956619e360e8981c9db534cd5b01184192b16d9c099e5ed59f63b2b","selected_version":"v0.4.0"}
+downstream	Run downstream tests	2026-12-20T22:58:33.0925247Z COMMITKIN_TEST_START
+downstream	Run downstream tests	2026-12-20T22:59:42.7603793Z COMMITKIN_RESULTS {"Passed":1,"Failures":null}
+downstream	Run downstream tests	2026-12-20T22:59:52.9624430Z COMMITKIN_PACKAGE {"artifact":"9646728adb75c810d507050869b531c7fcb736b317795ee73e9f78d6945cbf0e","dependencies":"5749330f683f34d22d8aa5c9803e638d980ca7b833f35ba22b25ed514eadf0a7","installed":"9646728adb75c810d507050869b531c7fcb736b317795ee73e9f78d6945cbf0e","selected_version":"v0.4.0"}
+downstream	Run downstream tests	2026-12-20T22:59:52.9626823Z COMMITKIN_TEST_START
+downstream	Run downstream tests	2026-12-20T23:01:02.8504839Z COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/banbox/banstrats/adv · adv/main.go:10:25: undefined: entry.CmdJob | adv/main.go:10:8: undefined: entry.AddCmdJob | adv/main.go:18:25: undefined: entry.CmdJob | adv/main.go:18:8: undefined: entry.AddCmdJob"]}
+
+Local Linux arm64, same module ZIPs, go test selection above followed by go build ./...
+
+Local base
+go version go1.26.11 linux/arm64
+098e9f7401f1b0e38980be4c259d7e0427010fcaf17ab8251d49a43142bba1a0  go.mod
+0cb6e519fd02f743c60a957e65fb132ed6dd816574db1e647c488951f0536a78  go.sum
+b92834aad956619e360e8981c9db534cd5b01184192b16d9c099e5ed59f63b2b  /inputs/change.zip
+COMMITKIN_PACKAGE {"artifact":"b92834aad956619e360e8981c9db534cd5b01184192b16d9c099e5ed59f63b2b","dependencies":"5749330f683f34d22d8aa5c9803e638d980ca7b833f35ba22b25ed514eadf0a7","installed":"b92834aad956619e360e8981c9db534cd5b01184192b16d9c099e5ed59f63b2b","selected_version":"v0.4.0"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":1,"Failures":null}
+suite exit 0
+github.com/banbox/banbot/entry /tmp/commitkin-go-target/entry
+256
+go build ./... exit 0
+
+Local candidate
+go version go1.26.11 linux/arm64
+098e9f7401f1b0e38980be4c259d7e0427010fcaf17ab8251d49a43142bba1a0  go.mod
+0cb6e519fd02f743c60a957e65fb132ed6dd816574db1e647c488951f0536a78  go.sum
+9646728adb75c810d507050869b531c7fcb736b317795ee73e9f78d6945cbf0e  /inputs/change.zip
+COMMITKIN_PACKAGE {"artifact":"9646728adb75c810d507050869b531c7fcb736b317795ee73e9f78d6945cbf0e","dependencies":"5749330f683f34d22d8aa5c9803e638d980ca7b833f35ba22b25ed514eadf0a7","installed":"9646728adb75c810d507050869b531c7fcb736b317795ee73e9f78d6945cbf0e","selected_version":"v0.4.0"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/banbox/banstrats/adv · adv/main.go:10:25: undefined: entry.CmdJob | adv/main.go:10:8: undefined: entry.AddCmdJob | adv/main.go:18:25: undefined: entry.CmdJob | adv/main.go:18:8: undefined: entry.AddCmdJob"]}
+suite exit 1
+github.com/banbox/banbot/entry /tmp/commitkin-go-target/entry
+256
+# github.com/banbox/banstrats/adv
+adv/main.go:10:8: undefined: entry.AddCmdJob
+adv/main.go:10:25: undefined: entry.CmdJob
+adv/main.go:18:8: undefined: entry.AddCmdJob
+adv/main.go:18:25: undefined: entry.CmdJob
+go build ./... exit 1
+
+Local repeat
+go version go1.26.11 linux/arm64
+098e9f7401f1b0e38980be4c259d7e0427010fcaf17ab8251d49a43142bba1a0  go.mod
+0cb6e519fd02f743c60a957e65fb132ed6dd816574db1e647c488951f0536a78  go.sum
+9646728adb75c810d507050869b531c7fcb736b317795ee73e9f78d6945cbf0e  /inputs/change.zip
+COMMITKIN_PACKAGE {"artifact":"9646728adb75c810d507050869b531c7fcb736b317795ee73e9f78d6945cbf0e","dependencies":"5749330f683f34d22d8aa5c9803e638d980ca7b833f35ba22b25ed514eadf0a7","installed":"9646728adb75c810d507050869b531c7fcb736b317795ee73e9f78d6945cbf0e","selected_version":"v0.4.0"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/banbox/banstrats/adv · adv/main.go:10:25: undefined: entry.CmdJob | adv/main.go:10:8: undefined: entry.AddCmdJob | adv/main.go:18:25: undefined: entry.CmdJob | adv/main.go:18:8: undefined: entry.AddCmdJob"]}
+suite exit 1
+github.com/banbox/banbot/entry /tmp/commitkin-go-target/entry
+256
+# github.com/banbox/banstrats/adv
+adv/main.go:10:8: undefined: entry.AddCmdJob
+adv/main.go:10:25: undefined: entry.CmdJob
+adv/main.go:18:8: undefined: entry.AddCmdJob
+adv/main.go:18:25: undefined: entry.CmdJob
+go build ./... exit 1
